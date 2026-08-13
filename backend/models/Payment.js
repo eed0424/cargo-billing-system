@@ -7,13 +7,11 @@ const paymentSchema = mongoose.Schema({
   },
   invoice: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Invoice',
-    required: true
+    ref: 'Invoice'
   },
   customer: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Customer',
-    required: true
+    ref: 'Customer'
   },
   amount: {
     type: Number,
@@ -31,8 +29,7 @@ const paymentSchema = mongoose.Schema({
   },
   receivedBy: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
-    required: true
+    ref: 'User'
   },
   notes: String,
   status: {
@@ -42,17 +39,6 @@ const paymentSchema = mongoose.Schema({
   }
 }, {
   timestamps: true
-});
-
-paymentSchema.pre('save', async function(next) {
-  if (!this.paymentId) {
-    const date = new Date();
-    const year = date.getFullYear().toString().slice(-2);
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    const count = await this.constructor.countDocuments();
-    this.paymentId = `PAY-${year}${month}-${(count + 1).toString().padStart(4, '0')}`;
-  }
-  next();
 });
 
 module.exports = mongoose.model('Payment', paymentSchema);

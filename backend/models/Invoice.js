@@ -7,21 +7,18 @@ const invoiceSchema = mongoose.Schema({
   },
   cargo: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Cargo',
-    required: true
+    ref: 'Cargo'
   },
   customer: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Customer',
-    required: true
+    ref: 'Customer'
   },
   issueDate: {
     type: Date,
     default: Date.now
   },
   dueDate: {
-    type: Date,
-    required: true
+    type: Date
   },
   items: [{
     description: String,
@@ -31,7 +28,7 @@ const invoiceSchema = mongoose.Schema({
   }],
   subtotal: {
     type: Number,
-    required: true
+    default: 0
   },
   tax: {
     type: Number,
@@ -43,7 +40,7 @@ const invoiceSchema = mongoose.Schema({
   },
   total: {
     type: Number,
-    required: true
+    default: 0
   },
   paidAmount: {
     type: Number,
@@ -51,7 +48,7 @@ const invoiceSchema = mongoose.Schema({
   },
   balance: {
     type: Number,
-    required: true
+    default: 0
   },
   status: {
     type: String,
@@ -61,17 +58,6 @@ const invoiceSchema = mongoose.Schema({
   notes: String
 }, {
   timestamps: true
-});
-
-invoiceSchema.pre('save', async function(next) {
-  if (!this.invoiceNumber) {
-    const date = new Date();
-    const year = date.getFullYear().toString().slice(-2);
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    const count = await this.constructor.countDocuments();
-    this.invoiceNumber = `INV-${year}${month}-${(count + 1).toString().padStart(4, '0')}`;
-  }
-  next();
 });
 
 module.exports = mongoose.model('Invoice', invoiceSchema);

@@ -61,8 +61,7 @@ const getCargoById = async (req, res) => {
       .populate('customer', 'name email phone');
     
     if (!cargo) {
-      res.status(404);
-      throw new Error('Cargo not found');
+      return res.status(404).json({ message: 'Cargo not found' });
     }
     
     res.json(cargo);
@@ -79,22 +78,7 @@ const updateCargo = async (req, res) => {
     const cargo = await Cargo.findById(req.params.id);
     
     if (!cargo) {
-      res.status(404);
-      throw new Error('Cargo not found');
-    }
-    
-    // Handle customer balance update
-    if (cargo.paymentStatus !== req.body.paymentStatus) {
-      const balanceUpdate = cargo.paymentStatus === 'paid' 
-        ? cargo.totalAmount 
-        : cargo.paymentStatus === 'partial' 
-          ? cargo.totalAmount * 0.5 
-          : 0;
-      
-      await Customer.findByIdAndUpdate(
-        cargo.customer,
-        { $inc: { outstandingBalance: balanceUpdate } }
-      );
+      return res.status(404).json({ message: 'Cargo not found' });
     }
     
     const updatedCargo = await Cargo.findByIdAndUpdate(
@@ -117,15 +101,7 @@ const deleteCargo = async (req, res) => {
     const cargo = await Cargo.findById(req.params.id);
     
     if (!cargo) {
-      res.status(404);
-      throw new Error('Cargo not found');
-    }
-    
-    if (cargo.paymentStatus === 'unpaid') {
-      await Customer.findByIdAndUpdate(
-        cargo.customer,
-        { $inc: { outstandingBalance: -cargo.totalAmount } }
-      );
+      return res.status(404).json({ message: 'Cargo not found' });
     }
     
     await cargo.deleteOne();
