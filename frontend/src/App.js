@@ -14,22 +14,20 @@ function App() {
   return (
     <Provider store={store}>
       <Router>
-        <div className="min-h-screen bg-gray-100">
-          <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            
-            <Route element={<PrivateRoute />}>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/cargo" element={<CargoList />} />
-              <Route path="/cargo/new" element={<CargoForm />} />
-              <Route path="/cargo/:id" element={<CargoDetail />} />
-              <Route path="/cargo/:id/edit" element={<CargoForm />} />
-            </Route>
-            
-            <Route path="*" element={<Navigate to="/" />} />
-          </Routes>
-        </div>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          
+          <Route element={<PrivateRoute />}>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/cargo" element={<CargoList />} />
+            <Route path="/cargo/new" element={<CargoForm />} />
+            <Route path="/cargo/:id" element={<CargoDetail />} />
+            <Route path="/cargo/:id/edit" element={<CargoForm />} />
+          </Route>
+          
+          <Route path="*" element={<Navigate to="/" />} />
+        </Routes>
       </Router>
     </Provider>
   );
